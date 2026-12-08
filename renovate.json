@@ -11,7 +11,7 @@
   "schedule": [
     "before 9am on monday"
   ],
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 10,
   "lockFileMaintenance": {
@@ -21,15 +21,25 @@
       "before 6am on monday"
     ]
   },
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "automergeType": "pr",
+  "minimumReleaseAgePackageManagerSync": true,
+  "constraints": {
+    "npm": ">=11.10.0"
+  },
+  "vulnerabilityAlerts": {
+    "description": "Security fixes also wait 7 days. npm's min-release-age in .npmrc would refuse a newer release anyway, so the PR could not update the lockfile.",
+    "minimumReleaseAge": "7 days"
+  },
   "packageRules": [
     {
-      "description": "Automerge minor and patch updates through a PR once the Check workflow passes and the release is 7 days old. Check runs lint, typecheck and the static export build.",
+      "description": "Automerge minor and patch updates through a PR once the Check workflow passes. Check runs lint, typecheck and the static export build.",
       "matchUpdateTypes": [
         "minor",
         "patch"
       ],
-      "automerge": true,
-      "minimumReleaseAge": "7 days"
+      "automerge": true
     },
     {
       "description": "Require dashboard approval for major updates",
@@ -40,9 +50,17 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "0.x updates can break on any bump, so they stay manual.",
-      "matchCurrentVersion": "/^v?[~^]?0\\./",
-      "automerge": false
+      "description": "GitHub Actions majors (actions only, not the Node version in setup-node) only touch CI, so they skip dashboard approval. They still wait for a review before merging.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": false,
+      "matchDepTypes": [
+        "action"
+      ]
     },
     {
       "groupName": "React",
@@ -65,9 +83,28 @@
         "/^tailwindcss/",
         "/^@tailwindcss//"
       ]
+    },
+    {
+      "description": "One PR for all non-major GitHub Actions updates, including digest bumps. They only touch CI, which runs on the PR. Actions only, not the Node version in setup-node.",
+      "groupName": "GitHub Actions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pinDigest"
+      ],
+      "automerge": true,
+      "matchDepTypes": [
+        "action"
+      ]
+    },
+    {
+      "description": "0.x updates can break on any bump, so they stay manual. Kept last so no later rule turns automerge back on.",
+      "matchCurrentVersion": "/^v?[~^]?0\\./",
+      "automerge": false
     }
-  ],
-  "platformAutomerge": false,
-  "ignoreTests": false,
-  "automergeType": "pr"
+  ]
 }
