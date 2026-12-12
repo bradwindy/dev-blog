@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh pr merge:*)",
+      "Bash(gh api -X PUT repos/bradwindy/dev-blog/pulls/*/merge *)",
+      "Bash(gh api repos/bradwindy/dev-blog/pulls/*/merge -X PUT *)"
+    ]
+  }
+}
