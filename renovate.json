@@ -14,6 +14,8 @@
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
   "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "rebaseWhen": "behind-base-branch",
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
@@ -34,33 +36,25 @@
   },
   "packageRules": [
     {
-      "description": "Automerge minor and patch updates through a PR once the Check workflow passes. Check runs lint, typecheck and the static export build.",
+      "description": "A catch-all 7-day wait. config:best-practices adds a rule that sets 3 days for npm, which would beat the top-level minimumReleaseAge, and .npmrc's min-release-age=7 would then refuse the release.",
+      "matchPackageNames": [
+        "*"
+      ],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Every update merges on its own once the Check workflow passes and the release is 7 days old: majors, minors, patches, digests, pins, replacements, rollbacks and 0.x. Lock file maintenance automerges through its own setting above. Check runs lint, typecheck and the static export build. Bradley does not sign off Renovate updates. An update that Check cannot test, or that always fails it, gets a hold rule below with its reason.",
       "matchUpdateTypes": [
+        "major",
         "minor",
-        "patch"
+        "patch",
+        "digest",
+        "pinDigest",
+        "pin",
+        "replacement",
+        "rollback"
       ],
       "automerge": true
-    },
-    {
-      "description": "Require dashboard approval for major updates",
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "automerge": false,
-      "dependencyDashboardApproval": true
-    },
-    {
-      "description": "GitHub Actions majors (actions only, not the Node version in setup-node) only touch CI, so they skip dashboard approval. They still wait for a review before merging.",
-      "matchManagers": [
-        "github-actions"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "dependencyDashboardApproval": false,
-      "matchDepTypes": [
-        "action"
-      ]
     },
     {
       "groupName": "React",
@@ -102,9 +96,19 @@
       ]
     },
     {
-      "description": "0.x updates can break on any bump, so they stay manual. Kept last so no later rule turns automerge back on.",
-      "matchCurrentVersion": "/^v?[~^]?0\\./",
-      "automerge": false
+      "description": "Hold TypeScript below 7. typescript-eslint, which eslint-config-next loads, does not support TypeScript 7 yet, so lint fails and the PR could never merge. See https://github.com/typescript-eslint/typescript-eslint/issues/10940. Remove this rule once typescript-eslint supports it.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7.0.0"
+    },
+    {
+      "description": "Hold Node (setup-node's node-version) and @types/node on 24 while Vercel builds the site on Node 24.x. CI cannot catch a mismatch with Vercel's Node. Raise this when the Vercel project's Node version moves.",
+      "matchDepNames": [
+        "node",
+        "@types/node"
+      ],
+      "allowedVersions": "<25"
     }
   ]
 }

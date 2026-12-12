@@ -1,0 +1,32 @@
+name: Renovate config
+
+# Renovate merges updates on its own, so a broken renovate.json would stop
+# updates without anyone noticing. This checks it, but only on pull requests
+# that change it, so other PRs spend no Actions minutes on it.
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - renovate.json
+      - .github/workflows/renovate-config.yml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+
+      # Unpinned on purpose, so the check matches the Renovate that runs the
+      # repo. It runs with a read-only token and no secrets.
+      - run: npx --yes --package renovate renovate-config-validator --strict
