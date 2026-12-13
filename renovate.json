@@ -43,9 +43,8 @@
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Every update merges on its own once the Check workflow passes and the release is 7 days old: majors, minors, patches, digests, pins, replacements, rollbacks and 0.x. Lock file maintenance automerges through its own setting above. Check runs lint, typecheck and the static export build. Whether Renovate updates also need Bradley's sign-off is an open question, see CLAUDE.md. An update that Check cannot test, or that always fails it, gets a hold rule below with its reason.",
+      "description": "Every non-major update merges on its own once the Check workflow passes and the release is 7 days old: minors, patches, digests, pins, replacements and rollbacks. Lock file maintenance automerges through its own setting above. Check runs lint, typecheck and the static export build. An update that Check cannot test, or that always fails it, gets a hold rule below with its reason.",
       "matchUpdateTypes": [
-        "major",
         "minor",
         "patch",
         "digest",
@@ -55,6 +54,13 @@
         "rollback"
       ],
       "automerge": true
+    },
+    {
+      "description": "Major updates never merge on their own. Bradley signs off each one before it merges, see CLAUDE.md.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
     },
     {
       "groupName": "React",
