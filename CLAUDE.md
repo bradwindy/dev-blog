@@ -9,18 +9,19 @@ Static personal site. See @README.md.
 
 ## Approvals
 
-Bradley pre-approves merging pull requests and deploying to production once the Check workflow passes and code review finds nothing blocking. Go ahead without asking, and never ask him to type a set phrase such as "merge and deploy".
+Every production change needs Bradley's explicit sign-off, every time, even when Check passes and review finds nothing. Production is Vercel's Git integration, which deploys `master` on every merge, so merging is the deploy. That covers every merge a session makes to `master` (features, fixes, Renovate fix and hold PRs, hand-merged Renovate PRs, and reverts) and every change to the production Vercel project outside git (rollback, promote, env vars, domains, routes, redirects, firewall and project settings). The one open exception is Renovate's own automerge, see Renovate below.
 
-- Production is Vercel's Git integration, which deploys `master` on every merge, so merging is the deploy. Don't run `vercel --prod` by hand. Never merge with `--admin` or past a failing check.
-- After the merge, check that the Vercel production deploy for the merge commit succeeded and www.windybank.net loads. If it failed or the site is broken, open and merge a revert PR, then tell Bradley.
-- Still stop and ask before deleting data, running a destructive migration, or spending money.
+- Open the PR, then ask Bradley and wait. A yes for one PR does not cover another, or new commits pushed after he said yes. Never ask him to type a set phrase such as "merge and deploy".
+- Don't run `vercel --prod` by hand. Never merge with `--admin` or past a failing check.
+- After any merge to `master`, Renovate automerges included, check that the Vercel production deploy for the merge commit succeeded and www.windybank.net loads. If it failed or the site is broken, open a revert PR and tell Bradley straight away, then merge it once he says yes.
+- Always stop and ask before deleting data, running a destructive migration, or spending money.
 
 ## Renovate
 
-Bradley does not sign off Renovate updates. Every update, majors and 0.x included, merges on its own once Check passes and the release is 7 days old. Never ask him about one or put one on a decision card.
+Renovate's own automerge is still on: every update, majors and 0.x included, merges on its own once Check passes and the release is 7 days old. Bradley has been asked whether Renovate updates should also need his sign-off. Until he answers, leave the automerge settings in `renovate.json` as they are. Any merge a session does by hand follows Approvals above.
 
-- If an update fails Check, fix it in a PR (pre-approved above). If it can't be fixed yet, add a hold rule to `renovate.json` (`allowedVersions`) with the reason and when to remove it, then merge that.
-- A stuck PR is yours to clear. If Check passes but Renovate's own `renovate/stability-days` status stays pending (not failed) after the release age has passed, check the npm publish date of every package the PR changes, lockfile included, and merge it by hand only when all are 7+ days old. If it has an artifact error, fix it as above.
+- If an update fails Check, fix it in a PR and ask Bradley to sign it off. If it can't be fixed yet, add a hold rule to `renovate.json` (`allowedVersions`) with the reason and when to remove it, and ask him to sign that PR off.
+- A stuck PR is yours to clear. If Check passes but Renovate's own `renovate/stability-days` status stays pending (not failed) after the release age has passed, check the npm publish date of every package the PR changes, lockfile included, and only when all are 7+ days old, ask Bradley to sign off a hand merge. If it has an artifact error, fix it as above.
 - Keep `renovate.json` aligned with Bradley's other repos: Monday morning schedule, no hourly PR limit, 7-day wait for everything. Unlike some of them it rebases PRs that fall behind `master`, because majors merge here with no review and Check is free on this public repo.
 
 ## Cleanup
