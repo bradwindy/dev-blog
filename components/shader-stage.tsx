@@ -138,6 +138,7 @@ export function ShaderStage() {
       h = Math.max(60, Math.round(cv.clientHeight / 3));
       ox = innerWidth > 820 ? (0.07 * w) / h : 0;
       scrollMax = document.documentElement.scrollHeight - innerHeight;
+      idle = false;
       if (reduced) draw();
     };
 
@@ -258,6 +259,7 @@ export function ShaderStage() {
     };
 
     kickRef.current = () => {
+      readColours();
       rt = now();
       idle = false;
       if (reduced) {
@@ -304,6 +306,7 @@ export function ShaderStage() {
       ri = (ri + 1) % 4;
     };
     const scheme = matchMedia("(prefers-color-scheme: dark)");
+    const phone = matchMedia("(max-width: 820px)");
     const onScheme = () => {
       readColours();
       if (reduced) draw();
@@ -318,6 +321,7 @@ export function ShaderStage() {
     document.addEventListener("pointerdown", onTap);
     stage.addEventListener("pointerdown", onDown);
     scheme.addEventListener("change", onScheme);
+    phone.addEventListener("change", onScheme);
     resize.observe(cv);
     resize.observe(document.body);
     measure();
@@ -334,13 +338,16 @@ export function ShaderStage() {
       document.removeEventListener("pointerdown", onTap);
       stage.removeEventListener("pointerdown", onDown);
       scheme.removeEventListener("change", onScheme);
+      phone.removeEventListener("change", onScheme);
       kickRef.current = () => {};
     };
   }, []);
 
   return (
-    <div ref={stageRef} className="stage" aria-hidden="true">
-      <canvas ref={canvasRef} />
+    <div className="pin" aria-hidden="true">
+      <div ref={stageRef} className="stage">
+        <canvas ref={canvasRef} />
+      </div>
     </div>
   );
 }

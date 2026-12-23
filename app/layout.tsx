@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Jacquard_24, Sono } from "next/font/google";
+import { FitScreen } from "@/components/fit-screen";
 import { ShaderStage } from "@/components/shader-stage";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div className="shell">
           <ShaderStage />
+          <FitScreen />
           <main className="col">{children}</main>
         </div>
       </body>
