@@ -13,7 +13,8 @@ export function FitScreen() {
     const content = document.querySelector("main > *")!;
     const resize = new ResizeObserver(() => {
       const bottom = content.getBoundingClientRect().bottom + scrollY;
-      document.documentElement.toggleAttribute("data-fits", bottom <= screen.offsetHeight * 0.75);
+      const fits = document.documentElement.toggleAttribute("data-fits", bottom <= screen.offsetHeight * 0.75);
+      if (fits && innerWidth <= 820) scrollTo(0, 0);
     });
     resize.observe(screen);
     resize.observe(content);

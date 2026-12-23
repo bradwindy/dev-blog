@@ -326,6 +326,10 @@ h1:focus {
       grid-template-rows: auto minmax(60svh, 1fr);
     }
 
+    :root[data-fits] .shell:has(.home) {
+      grid-template-rows: auto 1fr;
+    }
+
     .shell:has(.home) .col {
       padding-block: 28px 24px;
     }
