@@ -131,6 +131,7 @@ export function ShaderStage() {
     };
 
     kickRef.current = () => {
+      readColours();
       rt = now();
       if (reduced) {
         shape = shapeRef.current;
@@ -169,6 +170,7 @@ export function ShaderStage() {
       ri = (ri + 1) % 4;
     };
     const scheme = matchMedia("(prefers-color-scheme: dark)");
+    const phone = matchMedia("(max-width: 820px)");
     const onScheme = () => {
       readColours();
       if (reduced) draw();
@@ -177,10 +179,12 @@ export function ShaderStage() {
 
     addEventListener("pointermove", onMove);
     addEventListener("pointerup", onUp);
+    addEventListener("pointercancel", onUp); // sent instead of pointerup when a touch turns into a scroll
     addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerdown", onTap);
     stage.addEventListener("pointerdown", onDown);
     scheme.addEventListener("change", onScheme);
+    phone.addEventListener("change", onScheme);
     resize.observe(cv);
     if (reduced) draw();
     else raf = requestAnimationFrame(loop);
@@ -190,17 +194,21 @@ export function ShaderStage() {
       resize.disconnect();
       removeEventListener("pointermove", onMove);
       removeEventListener("pointerup", onUp);
+      removeEventListener("pointercancel", onUp);
       removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", onTap);
       stage.removeEventListener("pointerdown", onDown);
       scheme.removeEventListener("change", onScheme);
+      phone.removeEventListener("change", onScheme);
       kickRef.current = () => {};
     };
   }, []);
 
   return (
-    <div ref={stageRef} className="stage" aria-hidden="true">
-      <canvas ref={canvasRef} />
+    <div className="pin" aria-hidden="true">
+      <div ref={stageRef} className="stage">
+        <canvas ref={canvasRef} />
+      </div>
     </div>
   );
 }
