@@ -141,7 +141,7 @@ export function ShaderStage() {
       if (reduced) draw();
     };
 
-    // Reused every frame so the loop makes no garbage.
+    // Buffers reused every frame.
     const rips = Array.from({ length: 4 }, () => ({ x: 0, y: 0, z: 0, at: -99 }));
     const rot = new Float32Array(9), blobs = new Float32Array(15), waves = new Float32Array(16), amps = new Float32Array(4);
     const turn = (x: number, y: number, z: number, out: Float32Array, i: number) => {
