@@ -11,7 +11,7 @@ Personal site for Bradley Windybank. A static Next.js export with a WebGL shader
 ## Layout
 
 - `app/` - the four pages (home, about, projects, contact) and global styles
-- `components/shader-stage.tsx` - the WebGL background. Each page morphs it into a different shape, and clicks send ripples across it
+- `components/shader-stage.tsx` - the WebGL background. Each page morphs it into a different shape, and clicks send ripples across it. It draws at 30fps while only drifting and at full rate when something is happening. If you change a shape's size, update its radius in `BOUNDS` too, or its edges get cut off
 - `components/transition-link.tsx` - links that play a dithered wipe between pages
 - `vercel.json` - host redirects to www.windybank.net, old blog URLs to the home page, and no Vercel deployments for branches under `renovate/` (CI still checks their pull requests)
 

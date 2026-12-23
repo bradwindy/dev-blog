@@ -4,7 +4,7 @@ import { ShaderStage } from "@/components/shader-stage";
 import "./globals.css";
 
 const jacquard = Jacquard_24({ weight: "400", subsets: ["latin"], variable: "--font-jacquard" });
-const sono = Sono({ subsets: ["latin"], axes: ["MONO"], variable: "--font-sono" });
+const sono = Sono({ subsets: ["latin"], variable: "--font-sono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.windybank.net"),
